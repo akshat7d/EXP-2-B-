@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Product Filter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f7f7f7;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    label, select {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .product.hide {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Product Filter</h1>
+
+  <!-- Dropdown Filter -->
+  <label for="categorySelect">Filter by Category:</label>
+  <select id="categorySelect">
+    <option value="all">All</option>
+    <option value="shoes">Shoes</option>
+    <option value="shirts">Shirts</option>
+    <option value="gadgets">Gadgets</option>
+  </select>
+
+  <!-- Product List -->
+  <div id="productList" class="product-list">
+    <div class="product" data-category="shoes">Running Shoes</div>
+    <div class="product" data-category="shirts">Formal Shirt</div>
+    <div class="product" data-category="gadgets">Smart Watch</div>
+    <div class="product" data-category="shoes">Sneakers</div>
+    <div class="product" data-category="gadgets">Wireless Earbuds</div>
+    <div class="product" data-category="shirts">Casual T-Shirt</div>
+  </div>
+
+  <script>
+    const categorySelect = document.getElementById('categorySelect');
+    const products = document.querySelectorAll('.product');
+
+    categorySelect.addEventListener('change', () => {
+      const selectedCategory = categorySelect.value;
+
+      products.forEach(product => {
+        const category = product.getAttribute('data-category');
+
+        if (selectedCategory === 'all' || category === selectedCategory) {
+          product.classList.remove('hide');
+        } else {
+          product.classList.add('hide');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
